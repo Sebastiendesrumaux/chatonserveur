@@ -6,6 +6,8 @@ cd "$(dirname "$0")" || exit 1
 
 echo "[SAVE] Projet : $(pwd)"
 
+
+
 # Déclarer ce dossier comme safe pour Git (spécial Termux / Android)
 git config --global --add safe.directory "$(pwd)"
 
