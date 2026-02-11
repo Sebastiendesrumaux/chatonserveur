@@ -70,8 +70,18 @@ public class ChatonService extends Service {
         watchdogHandler.removeCallbacks(watchdogRunnable);
         watchdogHandler.postDelayed(watchdogRunnable, countdownDuration); 
     }
+private void jouerPetitSon() {
+    try {
+        // Accès direct au fichier dans res/raw/cat.mp3
+        MediaPlayer mp = MediaPlayer.create(this, R.raw.cat);
+        mp.start();
+        mp.setOnCompletionListener(MediaPlayer::release);
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
 
-    private void jouerPetitSon() {
+    private void jouerPetitSon2() {
         try {
             Uri notificationUri = Settings.System.DEFAULT_NOTIFICATION_URI;
             MediaPlayer mp = new MediaPlayer();
